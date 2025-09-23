@@ -1,0 +1,20 @@
+{
+  "name": "cli-chess",
+  "version": "1.0.0",
+  "description": "Chess available for CLI =)",
+  "license": "ISC",
+  "author": "arthurbz",
+  "type": "commonjs",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@types/module-alias": "^2.0.4",
+    "module-alias": "^2.2.3",
+    "typescript": "^5.9.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0"
+  }
+}
