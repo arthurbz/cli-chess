@@ -1,9 +1,9 @@
 import { Piece } from "@/pieces";
-import { PieceColor } from "@/enums/color";
+import { Color, Position } from "@/enums";
 
 class King implements Piece {
-  public color: PieceColor;
-  public position: [string, number];
+  public color: Color;
+  public position: Position;
 }
 
 export default King;

@@ -1,6 +1,6 @@
-export const PieceColor = {
+export const Color = {
   WHITE: 1,
   BLACK: 2,
 } as const;
 
-export type PieceColor = (typeof PieceColor)[keyof typeof PieceColor];
+export type Color = (typeof Color)[keyof typeof Color];

@@ -1,8 +1,8 @@
-import { PieceColor } from "@/enums/color";
+import { Color, Position } from "@/enums";
 
 abstract class Piece {
-  public color: PieceColor;
-  public position: [string, number];
+  public color: Color;
+  public position: Position;
 }
 
 export default Piece;
