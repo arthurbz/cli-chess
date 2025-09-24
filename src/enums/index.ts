@@ -1,4 +1,4 @@
 import { Color } from "@/enums/color";
-import { Position } from "@/enums/position";
+import { BoardSquare } from "@/enums/board-square";
 
-export { Color, Position };
+export { Color, BoardSquare };

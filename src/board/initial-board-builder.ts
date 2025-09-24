@@ -1,65 +1,74 @@
 import { Board } from "@/board";
 import { Pawn, Knight, Bishop, Rook, Queen, King } from "@/pieces";
-import { Color } from "@/enums";
-import { Files } from "@/utils/constants";
+import { Color, BoardSquare } from "@/enums";
 
 class InitialBoardBuilder {
   private board: Board;
 
   public create(): InitialBoardBuilder {
     this.board = new Board();
-
     return this;
   }
 
   public addPawns(): InitialBoardBuilder {
-    Files.forEach((file) => {
-      this.board.addPiece(new Pawn(Color.WHITE), [file, 2]);
-      this.board.addPiece(new Pawn(Color.BLACK), [file, 7]);
-    });
+    this.board.addPiece(new Pawn(Color.WHITE), BoardSquare.A2);
+    this.board.addPiece(new Pawn(Color.WHITE), BoardSquare.B2);
+    this.board.addPiece(new Pawn(Color.WHITE), BoardSquare.C2);
+    this.board.addPiece(new Pawn(Color.WHITE), BoardSquare.D2);
+    this.board.addPiece(new Pawn(Color.WHITE), BoardSquare.E2);
+    this.board.addPiece(new Pawn(Color.WHITE), BoardSquare.F2);
+    this.board.addPiece(new Pawn(Color.WHITE), BoardSquare.G2);
+    this.board.addPiece(new Pawn(Color.WHITE), BoardSquare.H2);
 
+    this.board.addPiece(new Pawn(Color.BLACK), BoardSquare.A7);
+    this.board.addPiece(new Pawn(Color.BLACK), BoardSquare.B7);
+    this.board.addPiece(new Pawn(Color.BLACK), BoardSquare.C7);
+    this.board.addPiece(new Pawn(Color.BLACK), BoardSquare.D7);
+    this.board.addPiece(new Pawn(Color.BLACK), BoardSquare.E7);
+    this.board.addPiece(new Pawn(Color.BLACK), BoardSquare.F7);
+    this.board.addPiece(new Pawn(Color.BLACK), BoardSquare.G7);
+    this.board.addPiece(new Pawn(Color.BLACK), BoardSquare.H7);
     return this;
   }
 
   public addRooks(): InitialBoardBuilder {
-    this.board.addPiece(new Rook(Color.WHITE), ["A", 1]);
-    this.board.addPiece(new Rook(Color.WHITE), ["H", 1]);
-    this.board.addPiece(new Rook(Color.BLACK), ["A", 8]);
-    this.board.addPiece(new Rook(Color.BLACK), ["H", 8]);
-
+    this.board.addPiece(new Rook(Color.WHITE), BoardSquare.A1);
+    this.board.addPiece(new Rook(Color.WHITE), BoardSquare.H1);
+    this.board.addPiece(new Rook(Color.BLACK), BoardSquare.A8);
+    this.board.addPiece(new Rook(Color.BLACK), BoardSquare.H8);
     return this;
   }
 
   public addKnights(): InitialBoardBuilder {
-    this.board.addPiece(new Knight(Color.WHITE), ["B", 1]);
-    this.board.addPiece(new Knight(Color.WHITE), ["G", 1]);
-    this.board.addPiece(new Knight(Color.BLACK), ["B", 8]);
-    this.board.addPiece(new Knight(Color.BLACK), ["G", 8]);
-
+    this.board.addPiece(new Knight(Color.WHITE), BoardSquare.B1);
+    this.board.addPiece(new Knight(Color.WHITE), BoardSquare.G1);
+    this.board.addPiece(new Knight(Color.BLACK), BoardSquare.B8);
+    this.board.addPiece(new Knight(Color.BLACK), BoardSquare.G8);
     return this;
   }
 
   public addBishops(): InitialBoardBuilder {
-    this.board.addPiece(new Bishop(Color.WHITE), ["C", 1]);
-    this.board.addPiece(new Bishop(Color.WHITE), ["F", 1]);
-    this.board.addPiece(new Bishop(Color.BLACK), ["C", 8]);
-    this.board.addPiece(new Bishop(Color.BLACK), ["F", 8]);
-
+    this.board.addPiece(new Bishop(Color.WHITE), BoardSquare.C1);
+    this.board.addPiece(new Bishop(Color.WHITE), BoardSquare.F1);
+    this.board.addPiece(new Bishop(Color.BLACK), BoardSquare.C8);
+    this.board.addPiece(new Bishop(Color.BLACK), BoardSquare.F8);
     return this;
   }
 
   public addQueens(): InitialBoardBuilder {
-    this.board.addPiece(new Queen(Color.WHITE), ["D", 1]);
-    this.board.addPiece(new Queen(Color.BLACK), ["D", 8]);
-
+    this.board.addPiece(new Queen(Color.WHITE), BoardSquare.D1);
+    this.board.addPiece(new Queen(Color.BLACK), BoardSquare.D8);
     return this;
   }
 
   public addKings(): InitialBoardBuilder {
-    this.board.addPiece(new King(Color.WHITE), ["E", 1]);
-    this.board.addPiece(new King(Color.BLACK), ["E", 8]);
-
+    this.board.addPiece(new King(Color.WHITE), BoardSquare.E1);
+    this.board.addPiece(new King(Color.BLACK), BoardSquare.E8);
     return this;
+  }
+
+  public build(): Board {
+    return this.board;
   }
 }
 

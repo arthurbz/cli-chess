@@ -1,35 +1,40 @@
-import { File } from "@/types";
-import { Position } from "@/enums";
+import { File, Rank } from "@/types";
+import { BoardSquare } from "@/enums";
 import { Piece } from "@/pieces";
-import { rankToIndex } from "@/utils/constants";
+
+const FILES: File[] = ["A", "B", "C", "D", "E", "F", "G", "H"] as const;
+const RANKS: Rank[] = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+
+type BoardSquareState = {
+  square: BoardSquare;
+  piece: Piece | null;
+}
 
 class Board {
-  private pieces: Piece[];
-  private squares: Record<File, Array<Piece | null>>;
+  private boardMatrix: BoardSquareState[][];
 
   constructor() {
-    this.squares = {
-      H: Array(8).fill(null),
-      G: Array(8).fill(null),
-      F: Array(8).fill(null),
-      E: Array(8).fill(null),
-      D: Array(8).fill(null),
-      C: Array(8).fill(null),
-      B: Array(8).fill(null),
-      A: Array(8).fill(null),
+    for (const file of FILES) {
+      for (const rank of RANKS) {
+        const square = BoardSquare[`${file}${rank}`];
+
+        this.boardMatrix[square.fileIndex][square.rankIndex] = {
+          square,
+          piece: null,
+        };
+      }
+    }
+  }
+
+  addPiece(piece: Piece, square: BoardSquare): void {
+    this.boardMatrix[square.fileIndex][square.rankIndex] = { square, piece };
+  }
+
+  removePiece(square: BoardSquare): void {
+    this.boardMatrix[square.fileIndex][square.rankIndex] = {
+      square,
+      piece: null,
     };
-  }
-
-  getPieces(): Piece[] {
-    return this.pieces;
-  }
-
-  addPiece(piece: Piece, [file, rank]: Position): void {
-    this.squares[file][rankToIndex[rank]] = piece;
-  }
-
-  removePiece([file, rank]: Position): void {
-    this.squares[file][rankToIndex[rank]] = null;
   }
 }
 
