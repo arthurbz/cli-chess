@@ -1,13 +1,11 @@
 import { Piece } from "@/pieces";
-import { Color, Position } from "@/enums";
+import { Color } from "@/enums";
 
 class Pawn implements Piece {
   public color: Color;
-  public position: Position;
 
-  constructor(color: Color, position: Position) {
-    this.color = color;
-    this.position = position;
+  constructor(color: Color) {
+  this.color = color;
   }
 }
 
