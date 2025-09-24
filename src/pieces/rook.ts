@@ -4,6 +4,11 @@ import { Color, Position } from "@/enums";
 class Rook implements Piece {
   public color: Color;
   public position: Position;
+
+  constructor(color: Color, position: Position) {
+    this.color = color;
+    this.position = position;
+  }
 }
 
 export default Rook;
