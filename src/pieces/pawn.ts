@@ -5,7 +5,11 @@ class Pawn implements Piece {
   public color: Color;
 
   constructor(color: Color) {
-  this.color = color;
+    this.color = color;
+  }
+
+  get symbol(): string {
+    return this.color === Color.WHITE ? "♟" : "♙";
   }
 }
 

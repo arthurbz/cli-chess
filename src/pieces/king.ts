@@ -7,6 +7,10 @@ class King implements Piece {
   constructor(color: Color) {
   this.color = color;
   }
+
+  get symbol(): string {
+    return this.color === Color.WHITE ? "♚" : "♔";
+  }
 }
 
 export default King;
