@@ -1,5 +1,6 @@
 import { Board } from "@/board";
 import { Color } from "@/enums";
+import chalk from "chalk";
 
 class BoardCanvas {
   private board: Board;
@@ -11,21 +12,19 @@ class BoardCanvas {
   render(): void {
     this.board.boardMatrix.forEach((rank, i) => {
       const squareArray = [];
-      const rankArray = [];
-
       rank.forEach((file) => {
-        squareArray.push(
-          file.piece
-            ? file.piece.symbol
-            : file.square.color === Color.WHITE
-              ? "⬜"
-              : "⬛"
-        );
-
-        rankArray.push(`${file.square.file}${file.square.rank}`);
+        const content = file.piece
+          ? file.piece.color === Color.WHITE
+            ? chalk.bold.white(file.piece.symbol)
+            : chalk.bold.blue(file.piece.symbol)
+          : " ";
+        const square =
+          file.square.color === Color.WHITE
+            ? chalk.bgWhiteBright(` ${content} `)
+            : chalk.bgBlack(` ${content} `);
+        squareArray.push(square);
       });
-
-      console.log(squareArray.join(" | "));
+      console.log(squareArray.join(""));
     });
   }
 }

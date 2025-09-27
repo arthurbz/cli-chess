@@ -9,7 +9,7 @@ class Rook implements Piece {
   }
 
   get symbol(): string {
-    return this.color === Color.WHITE ? "♜" : "♖";
+    return this.color === Color.WHITE ? "♖" : "♜";
   }
 }
 
