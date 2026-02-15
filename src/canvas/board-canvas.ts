@@ -11,17 +11,20 @@ class BoardCanvas {
 
   render(): void {
     this.board.boardMatrix.forEach((rank, i) => {
-      const squareArray = [];
+      const squareArray: Array<string> = [];
+
       rank.forEach((file) => {
         const content = file.piece
           ? file.piece.color === Color.WHITE
             ? chalk.bold.white(file.piece.symbol)
             : chalk.bold.blue(file.piece.symbol)
           : " ";
+
         const square =
           file.square.color === Color.WHITE
             ? chalk.bgWhiteBright(` ${content} `)
             : chalk.bgBlack(` ${content} `);
+
         squareArray.push(square);
       });
       console.log(squareArray.join(""));

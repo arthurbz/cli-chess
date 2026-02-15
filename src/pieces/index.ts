@@ -1,9 +1,9 @@
 import Piece from "@/pieces/piece";
-import Pawn from "@/pieces/pawn";
-import Knight from "@/pieces/knight";
-import Bishop from "@/pieces/bishop";
-import Rook from "@/pieces/rook";
-import Queen from "@/pieces/queen";
-import King from "@/pieces/king";
+import Pawn from "@/pieces/impl/pawn";
+import Knight from "@/pieces/impl/knight";
+import Bishop from "@/pieces/impl/bishop";
+import Rook from "@/pieces/impl/rook";
+import Queen from "@/pieces/impl/queen";
+import King from "@/pieces/impl/king";
 
-export { Piece, Pawn, Knight, Bishop, Rook, Queen, King };
+export { Pawn, Knight, Bishop, Rook, Queen, King, Piece };
